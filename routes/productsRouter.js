@@ -3,6 +3,7 @@ const router = express.Router();
 const mongoose = require("mongoose");
 const adminCheck = require("../middleware/AdminCheck")
 const upload = require("../config/multer")
+
 const {createProduct,updateProduct,deleteProduct} = require("../controllers/ProductAuth")
 
 router.get("/",  adminCheck, (req, res) => {

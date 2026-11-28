@@ -1,6 +1,7 @@
 module.exports = {
     httpOnly: true,
-    secure: true,
-    sameSite: "none",
-    path: "/"
+    secure: isProd,
+    sameSite: isProd ? "none" :"lax",
+    path: "/",
+    maxAge: 24 * 60 * 60  * 1000  
 };

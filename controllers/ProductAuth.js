@@ -1,4 +1,6 @@
 const productModel = require("../models/product-schema")
+const mongoose = require("mongoose");
+const usermodel = require("../models/user-model")
 
 module.exports.createProduct = async (req, res) => {
     try {

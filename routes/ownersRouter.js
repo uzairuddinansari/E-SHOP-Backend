@@ -27,6 +27,4 @@ router.get("/check/Admin", AdminAuth, (req,res)=>{
     }
 })
 
-
-
 module.exports = router;

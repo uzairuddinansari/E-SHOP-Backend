@@ -18,6 +18,7 @@ const indexRouter = require("./routes/index.js");
 app.use(cors({
     origin: [
         "http://localhost:5173",
+        "https://basta-shop-mauve.vercel.app",
         process.env.FRONTEND_URL
     ].filter(Boolean),
     credentials: true

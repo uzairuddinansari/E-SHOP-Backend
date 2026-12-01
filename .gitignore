@@ -11,8 +11,8 @@ Thumbs.db
 .vscode/
 
 # Config secrets
-config/development.json
-config/secret.json
+backend/config/development.json
+backend/config/secret.json
 
 # Dependencies
 node_modules/

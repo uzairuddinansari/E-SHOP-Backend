@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const loginCheckAuth = require("../controllers/AdminAuthVerify")
+const {loginCheckAuth , getAllUserEmails} = require("../controllers/AdminAuthVerify")
 const logoutAdmin = require("../controllers/AdminLogOut")
 const CreateAdmin = require("../controllers/CreateAdmin")
 const AdminAuth = require("../middleware/AdminCheck")
@@ -18,13 +18,16 @@ router.post("/login", loginCheckAuth);
 
 router.post("/logout", logoutAdmin)
 
-router.get("/check/Admin", AdminAuth, (req,res)=>{
-   try{
-     res.status(201).send("shop is Here")
+router.get("/check/Admin", AdminAuth, (req, res) => {
+    try {
+        res.status(200).json({ message: "Admin verified" });
     }
-    catch(err){
-        res.status(500).send(err.massage)
+    catch (err) {
+        console.log(err.message);
+        res.status(500).json({ message: "Admin verification failed" });
     }
-})
+});
+
+router.get("/All/email", AdminAuth, getAllUserEmails);
 
 module.exports = router;

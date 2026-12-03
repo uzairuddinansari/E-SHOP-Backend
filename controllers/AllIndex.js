@@ -63,11 +63,16 @@ module.exports.addCard = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        AddCard.Card.push(req.params.id);
+        const rawQty = parseInt(req.query.qty, 10);
+        const qty = Number.isFinite(rawQty) && rawQty > 0 ? Math.min(rawQty, 100) : 1;
+
+        for (let i = 0; i < qty; i++) {
+            AddCard.Card.push(req.params.id);
+        }
 
         await AddCard.save();
 
-        res.status(200).json({ message: "Product added to cart" });
+        res.status(200).json({ message: `${qty} ${qty === 1 ? "product" : "products"} added to cart` });
 
     } catch (err) {
         console.log(err.message);

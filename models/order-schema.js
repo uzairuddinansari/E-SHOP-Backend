@@ -38,6 +38,10 @@ const orderSchema = new mongoose.Schema({
     type: String,
     default: "Pending", // Shuru me hamesha Pending
   },
+  reviewToken: {
+    type: String,
+    default: null
+}
 }, { timestamps: true });
 
 module.exports = mongoose.model("Order", orderSchema);

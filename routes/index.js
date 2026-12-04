@@ -2,10 +2,11 @@ const express = require("express")
 const router = express.Router()
 const anyAuth = require("../middleware/anyAuth")
 const jwtCheck = require("../middleware/jwtCheck")
-const AdminCheck = require("../middleware/AdminCheck")
+const reviewAuth = require("../middleware/OrderedCustomer")
 const product = require("../models/product-schema")
+const Order = require("../models/order-schema")
 const mongoose = require("mongoose")
-const { shop ,cart , deleteCard,addCard ,checkout ,order ,getOrders,updateOrderStatus} = require("../controllers/AllIndex")
+const { shop ,cart , deleteCard,addCard ,checkout, order} = require("../controllers/AllIndex")
 
 router.get("/",(req,res)=>{
     res.send("Hello world")
@@ -23,13 +24,6 @@ router.get("/add/products/:id", jwtCheck, addCard);
 router.get("/checkout", jwtCheck, checkout);
 
 router.post("/order", jwtCheck, order);
-
-// 2. Saare Order mangwana - Admin Panel ke liye
-router.get("/get/order", AdminCheck, getOrders);
-
-// 3. Ek Order ka Status badalna
-router.put("/update/order/:id", AdminCheck, updateOrderStatus);
-
 
 router.get("/article/:id",anyAuth, async (req, res) => {
     const { id } = req.params;
@@ -49,6 +43,39 @@ router.get("/article/:id",anyAuth, async (req, res) => {
     }catch(err){
         console.error(err);
         res.status(500).json({ message: "Server error" });
+    }
+});
+
+router.get("/review", async (req, res) => {
+    try {
+        const { token } = req.query;
+
+        if (!token) {
+            return res.status(401).json({
+                message: "Invalid review access"
+            });
+        }
+
+        const order = await Order.findOne({
+            reviewToken: token
+        });
+
+        if (!order) {
+            return res.status(401).json({
+                message: "Invalid review access"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Review access granted",
+            orderId: order._id
+        });
+
+    } catch (err) {
+        console.log(err.message);
+        return res.status(500).json({
+            message: "Failed to verify review access"
+        });
     }
 });
 

@@ -15,6 +15,7 @@ const ownersRouter = require("./routes/ownersRouter.js");
 const productsRouter = require("./routes/productsRouter.js");
 const usersRouter = require("./routes/usersRouter.js");
 const indexRouter = require("./routes/index.js");
+const ordersRouter = require("./routes/orderRouter.js");
 
 app.use(cors({
     origin: [
@@ -54,6 +55,7 @@ app.use(async (req, res, next) => {
 // ROUTES
 app.use("/", indexRouter);
 app.use("/owners", ownersRouter);
+app.use("/orders", ordersRouter);
 app.use("/products", productsRouter);
 app.use("/users", usersRouter);
 

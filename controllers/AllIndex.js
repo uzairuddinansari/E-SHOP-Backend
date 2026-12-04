@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const userModel = require("../models/user-model")
 const Order = require("../models/order-schema")
 const sendOrderEmail = require("./sendOrderEmail");
+const generateReviewToken = require("../utils/generateReviewToken");
 
 module.exports.shop = async (req, res) => {
     try {
@@ -94,6 +95,8 @@ module.exports.checkout = async (req, res) => {
     }
 }
 
+// all order here
+
 module.exports.order = async (req, res) => {
     try {
         const { fullName, phone, address, city, paymentMethod } = req.body;
@@ -139,13 +142,20 @@ module.exports.order = async (req, res) => {
             .populate("products");
 
         // Send confirmation email
-        try {
-            await sendOrderEmail(populatedOrder, user.email);
-            console.log("Order confirmation email sent!");
-        } catch (emailError) {
-            console.log("Email Error:", emailError.message);
-        }
+try {
+    await sendOrderEmail(populatedOrder, user.email);
 
+    const reviewToken = generateReviewToken();
+
+    await Order.findByIdAndUpdate(order._id, {reviewToken});
+    return res.status(201).json({
+            message: "Order placed successfully",
+            order,
+            reviewToken 
+    });
+        } catch (emailError) {
+    console.log("Email Error:", emailError.message);
+}
         return res.status(201).json({
             message: "Order placed successfully",
             order

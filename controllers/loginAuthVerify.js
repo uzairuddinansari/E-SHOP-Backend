@@ -3,6 +3,7 @@ const userSchema = require("../models/user-model");
 const bcrypt = require("bcrypt");
 const { AdminToken: generateAdminToken, generateToken } = require("../utils/jwt");
 const ownerAuthority = require("../models/owner-schema");
+const BlackListToken = require("../models/blackList-schema");
 
 module.exports.loginuser = async (req, res) => {
     try {
@@ -48,9 +49,27 @@ module.exports.loginuser = async (req, res) => {
     }
 };
 
-module.exports.logoutuser = (req, res) => {
-    res.clearCookie("token", cookieOptions);
-    res.clearCookie("Admin", cookieOptions);
-
-    res.status(200).send("Logout Successfully");
+module.exports.logoutuser = async (req, res) => {
+        const UserToken = req.cookies.token;
+    
+        try {
+            if (UserToken) {
+                await BlackListToken.create({
+                    token: UserToken
+                });
+            }
+    
+            res.clearCookie("token", cookieOptions);
+    
+            return res.status(200).json({
+                message: "Logout Successfully"
+            });
+    
+        } catch (error) {
+            console.log(error.message);
+    
+            return res.status(500).json({
+                message: "Logout failed"
+            });
+        }
 };

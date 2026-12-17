@@ -1,15 +1,29 @@
+
 const cookieOptions = require("../utils/cookieOptions");
-const logoutAdmin = (req, res) => {
+const BlackListToken = require("../models/blackList-schema");
+
+const logoutAdmin = async (req, res) => {
+    const AdminToken = req.cookies.Admin;
+
     try {
+        if (AdminToken) {
+            await BlackListToken.create({
+                token: AdminToken
+            });
+        }
+
         res.clearCookie("Admin", cookieOptions);
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Logout Successfully"
         });
 
     } catch (error) {
         console.log(error.message);
-        res.status(500).json({ message: "Logout failed" });
+
+        return res.status(500).json({
+            message: "Logout failed"
+        });
     }
 };
 

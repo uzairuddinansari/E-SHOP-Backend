@@ -4,6 +4,7 @@ const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const userModel = require("../models/user-model")
 
+
 module.exports.loginCheckAuth = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -15,6 +16,7 @@ module.exports.loginCheckAuth = async (req, res) => {
                 message: "Admin not found"
             });
         }
+
 
         const isMatch = await bcrypt.compare(password, admin.password);
 

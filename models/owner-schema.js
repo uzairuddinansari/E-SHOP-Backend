@@ -1,6 +1,10 @@
 
-const mongoose = require("mongoose")
+const mongoose = require("mongoose");
 
+/**
+ * Owner (Admin) Schema
+ * Description: Defines the single Admin account model with database-level singleton enforcement.
+ */
 const ownerSchema = mongoose.Schema({
     fullName: {
         type: String,
@@ -11,12 +15,18 @@ const ownerSchema = mongoose.Schema({
     email: String,
     password: String,
     products: {
-    type: [mongoose.Schema.Types.ObjectId],
-    ref: "product",
-    default: []
+        type: [mongoose.Schema.Types.ObjectId],
+        ref: "product",
+        default: []
     },
-    gstin : Number ,
-    picture : String,
-})
+    gstin: Number,
+    picture: String,
+    singletonKey: {
+        type: String,
+        default: "SINGLE_ADMIN",
+        unique: true,
+        immutable: true
+    }
+});
 
-module.exports = mongoose.model("owner", ownerSchema)
+module.exports = mongoose.model("owner", ownerSchema);
